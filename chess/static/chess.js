@@ -16,7 +16,7 @@ for(let r = 0;r<8;r++){
     document.getElementById("chessboard").appendChild(row);
     for (let c = 0;c<8;c++){
         let square = document.createElement("div");
-        square.dataset.addr = `${r}${c}`;
+        square.id = `s${r}${c}`;
         if ((c+r)%2==1){
             square.classList.add("gray");
         }
@@ -27,6 +27,8 @@ for(let r = 0;r<8;r++){
             piece.classList.add("piece");
             piece.innerText = init[r][c];
             square.appendChild(piece);
+        }else{
+            addBlank(square);
         }
     }
 }
@@ -37,10 +39,25 @@ document.querySelectorAll(".square").forEach(square=>{
         if (src){
             //Second click
             let dst = square;
-            console.log(`Moving ${src.parentElement.dataset.addr} to ${dst.dataset.addr}`);
+            makeMove(src.parentElement.id, dst.id);
         }else{
             //First click
             square.classList.add("selected");
         }
     }
 })
+
+function addBlank(square){
+    let blank = document.createElement("div");
+    blank.classList.add("blank");
+    blank.innerHTML = "&nbsp;";
+    square.appendChild(blank);
+}
+function makeMove(src,dst){
+    console.log(`Moving ${src} to ${dst}`);
+    document.getElementById(dst).replaceChildren(document.getElementById(src).firstChild);
+    addBlank(document.getElementById(src));
+    document.querySelectorAll(".selected").forEach(square=>{
+        square.classList.remove("selected");
+    });
+}
