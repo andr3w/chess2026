@@ -16,6 +16,7 @@ for(let r = 0;r<8;r++){
     document.getElementById("chessboard").appendChild(row);
     for (let c = 0;c<8;c++){
         let square = document.createElement("div");
+        square.dataset.addr = `${r}${c}`;
         if ((c+r)%2==1){
             square.classList.add("gray");
         }
@@ -30,13 +31,13 @@ for(let r = 0;r<8;r++){
     }
 }
 
-
 document.querySelectorAll(".square").forEach(square=>{
     square.onclick = event =>{
-        src = document.body.querySelector(".selected .piece");
+        let src = document.body.querySelector(".selected .piece");
         if (src){
             //Second click
-            console.log("Moving piece");
+            let dst = square;
+            console.log(`Moving ${src.parentElement.dataset.addr} to ${dst.dataset.addr}`);
         }else{
             //First click
             square.classList.add("selected");
