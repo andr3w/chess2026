@@ -29,3 +29,17 @@ for(let r = 0;r<8;r++){
         }
     }
 }
+
+
+document.querySelectorAll(".square").forEach(square=>{
+    square.onclick = event =>{
+        src = document.body.querySelector(".selected .piece");
+        if (src){
+            //Second click
+            console.log("Moving piece");
+        }else{
+            //First click
+            square.classList.add("selected");
+        }
+    }
+})
